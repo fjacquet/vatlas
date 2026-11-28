@@ -3,7 +3,7 @@
 
 **Status:** Current through Phase 6 (completed 2026-05-17)
 **Document date:** 2026-05-17
-**Sources reconciled:** `.planning/PROJECT.md`, `.planning/REQUIREMENTS.md`, `.planning/ROADMAP.md`, `.planning/STATE.md`, and the replan ADRs (`docs/adr/0020`, `0021`, `0022`). Where `.planning/PROJECT.md` (which predates the analytics-core replan) conflicts with the newer sources, the newer source is authoritative and is reflected here.
+**Sources reconciled:** `PROJECT.md` (planning archive, removed — see git history), `REQUIREMENTS.md` (planning archive, removed — see git history), `ROADMAP.md` (planning archive, removed — see git history), `STATE.md` (planning archive, removed — see git history), and the replan ADRs (`docs/adr/0020`, `0021`, `0022`). Where `PROJECT.md` (planning archive, removed — see git history) (which predates the analytics-core replan) conflicts with the newer sources, the newer source is authoritative and is reflected here.
 
 ---
 
@@ -61,7 +61,7 @@ The binding tech stack, privacy invariant, and engineering principles are define
 
 ## 4. Functional Requirements by Area
 
-Requirement IDs are the canonical IDs from `.planning/REQUIREMENTS.md`. Each area is marked against the 10-phase roadmap: Phases 1–6 are shipped (completed 2026-05-15 through 2026-05-17); Phases 7–10 are planned.
+Requirement IDs are the canonical IDs from `REQUIREMENTS.md` (planning archive, removed — see git history). Each area is marked against the 10-phase roadmap: Phases 1–6 are shipped (completed 2026-05-15 through 2026-05-17); Phases 7–10 are planned.
 
 ### 4.1 Foundation, Parser, Units & Privacy — Phase 1 (Shipped 2026-05-15)
 
@@ -164,7 +164,7 @@ Status: not started (Phase 10).
 | Storage / Network / Detailed Views     | TBD (RVTools-Analyser #10/#12/#14) | 9     | Planned (scope per OPEN-2/3)                                    |
 | HTML / PPTX Exports + Deploy           | HTM-01..05, PPT-01..04, DEP-01..02 | 10    | Planned                                                         |
 
-v1 requirement total: 68 (counted in `.planning/REQUIREMENTS.md`). 6 of 10 phases shipped.
+v1 requirement total: 68 (counted in `REQUIREMENTS.md` (planning archive, removed — see git history)). 6 of 10 phases shipped.
 
 ---
 
@@ -189,5 +189,5 @@ These are unresolved scope questions carried in the roadmap; OPEN-1 is resolved,
 - `docs/adr/0020-allocation-ratio-is-calculated-not-selected.md` — allocation is calculated; planned lens is separate.
 - `docs/adr/0021-dr-modes-server-and-site-physical-impact.md` — DR = Server + Site loss, physical impact, no confidence.
 - `docs/adr/0022-stretched-cluster-is-a-user-declaration.md` — stretched is the user's declaration; factual per-site data.
-- `.planning/REQUIREMENTS.md` — canonical requirement IDs and traceability.
-- `.planning/ROADMAP.md` — the 10-phase roadmap and per-phase detail.
+- `REQUIREMENTS.md` (planning archive, removed — see git history) — canonical requirement IDs and traceability.
+- `ROADMAP.md` (planning archive, removed — see git history) — the 10-phase roadmap and per-phase detail.
