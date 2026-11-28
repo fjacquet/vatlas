@@ -72,7 +72,7 @@ export function useSnapshotUpload(): UseSnapshotUploadResult {
     // Latest-`capturedAt`-first via the shared filename-ISO probe; files
     // without a filename date keep drop order (the user can re-order via
     // the D-03 inline capturedAt edit, which recomputes through the memo).
-    const ordered = [...files].sort((a, b) => {
+    const ordered = files.toSorted((a, b) => {
       const da = filenameIsoDate(a.name)?.getTime() ?? Number.NEGATIVE_INFINITY
       const db = filenameIsoDate(b.name)?.getTime() ?? Number.NEGATIVE_INFINITY
       return db - da

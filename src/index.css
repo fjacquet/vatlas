@@ -94,3 +94,14 @@
     @apply h-full rounded-full transition-all;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    /* biome-ignore lint/complexity/noImportantStyles: must beat per-element utility classes */
+    transition-duration: 0.01ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: must beat per-element utility classes */
+    animation-duration: 0.01ms !important;
+  }
+}

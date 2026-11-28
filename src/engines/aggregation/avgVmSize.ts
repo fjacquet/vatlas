@@ -54,7 +54,7 @@ const axisStats = (xs: readonly number[]): AxisStats => {
     sum += x
     if (x > max) max = x
   }
-  const sorted = [...xs].sort((a, b) => a - b)
+  const sorted = xs.toSorted((a, b) => a - b)
   const mid = Math.floor(n / 2)
   const hi = sorted[mid] ?? 0
   const lo = sorted[mid - 1] ?? 0

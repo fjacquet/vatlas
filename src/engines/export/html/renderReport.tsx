@@ -82,15 +82,15 @@ function Report({ view, trends, strings, locale }: RenderReportInput): React.Rea
   const oi = view.operationalInsights
   const eos = view.eos.cumulative
   const vcenters = view.vcenters.map((v) => v.label).join(' · ')
-  const clustersByVm = [...view.clusters].sort((a, b) => b.vmCount - a.vmCount)
+  const clustersByVm = view.clusters.toSorted((a, b) => b.vmCount - a.vmCount)
   const top = clustersByVm.slice(0, TOP_N_CLUSTERS)
   const rest = clustersByVm.slice(TOP_N_CLUSTERS)
   // P9 size levers: top-N by provisioned, remainder folded into a count.
   const gib = (m: number): string => fmtInt(Math.round(Number(m) / 1024), loc)
-  const stoByCluster = [...view.storage.byCluster].sort(
+  const stoByCluster = view.storage.byCluster.toSorted(
     (a, b) => Number(b.provisionedMib) - Number(a.provisionedMib),
   )
-  const stoByDs = [...view.storage.byDatastore].sort(
+  const stoByDs = view.storage.byDatastore.toSorted(
     (a, b) => Number(b.provisionedMib) - Number(a.provisionedMib),
   )
   const stoClusterTop = stoByCluster.slice(0, TOP_N_CLUSTERS)
@@ -392,8 +392,8 @@ function Report({ view, trends, strings, locale }: RenderReportInput): React.Rea
  * truth, never re-derived elsewhere.
  */
 export function exportChartSlots(view: EstateView): ReadonlyArray<{ id: string; cluster: string }> {
-  return [...view.clusters]
-    .sort((a, b) => b.vmCount - a.vmCount)
+  return view.clusters
+    .toSorted((a, b) => b.vmCount - a.vmCount)
     .slice(0, TOP_N_CLUSTERS)
     .map((c, i) => ({ id: anchorId(i, c.cluster), cluster: c.cluster }))
 }

@@ -44,7 +44,7 @@ export interface CaptureOrdinal {
  * the input array.
  */
 export const captureDateOrdinal = (selected: Snapshot[]): CaptureOrdinal => {
-  const stable = [...selected].sort((a, b) => {
+  const stable = selected.toSorted((a, b) => {
     const byParsed = a.parsedAt.getTime() - b.parsedAt.getTime()
     if (byParsed !== 0) return byParsed
     return a.id < b.id ? -1 : a.id > b.id ? 1 : 0

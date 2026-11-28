@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Lazy-load the nine non-dashboard views (code splitting).
+- `lib` raised to ES2023; array copy-then-sort replaced by `toSorted()`.
+- Minor/patch dependency refresh (lockfile). `echarts-for-react` held at 3.0.6: 3.1.0 adds an
+  `exports` map that breaks the `echarts-for-react/esm/core` import.
+
+### Accessibility
+
+- `<html lang>` follows the active locale.
+- `aria-sort` on sortable table headers.
+- Honour `prefers-reduced-motion`.
+
 ## [2.1.6] - 2026-10-02
 
 ### Security
