@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Lazy-load the nine non-dashboard views (code splitting).
 - `lib` raised to ES2023; array copy-then-sort replaced by `toSorted()`.
-- Minor/patch dependency refresh (lockfile). `echarts-for-react` held at 3.0.6: 3.1.0 adds an
+- Minor/patch dependency refresh (lockfile). `echarts-for-react` held at 3.0.6; `@biomejs/biome` held at ~2.6.3 (2.6.9 reformats `.planning/*.md`): 3.1.0 adds an
   `exports` map that breaks the `echarts-for-react/esm/core` import.
 
 ### Accessibility
