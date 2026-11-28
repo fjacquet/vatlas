@@ -52,7 +52,7 @@ The defining product invariant — enforced in code, not just promised: a runtim
 
 ## Status
 
-vatlas is built bottom-up across a 10-phase roadmap; Phases 1–6 have shipped (foundation, global dashboard, inventory navigation, multi-vCenter merge, rich cluster/host intelligence, allocation & DR). OS End-of-Support forecasting, in-session trends, detailed storage/network views, and the HTML/PPTX exports are still ahead. `.planning/ROADMAP.md` is the source of truth for current phase status.
+vatlas is built bottom-up across a 10-phase roadmap; Phases 1–6 have shipped (foundation, global dashboard, inventory navigation, multi-vCenter merge, rich cluster/host intelligence, allocation & DR). OS End-of-Support forecasting, in-session trends, detailed storage/network views, and the HTML/PPTX exports are still ahead. The planning archive has been removed; see git history.
 
 ## License
 

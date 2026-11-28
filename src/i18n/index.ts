@@ -191,6 +191,11 @@ export const resources = {
   },
 } as const
 
+// Keep <html lang> in step with the active locale (screen-reader pronunciation).
+i18n.on('languageChanged', (lng) => {
+  if (typeof document !== 'undefined') document.documentElement.lang = lng
+})
+
 i18n
   .use(LanguageDetector)
   .use(initReactI18next)

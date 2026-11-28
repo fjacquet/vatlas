@@ -1,26 +1,44 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { ErrorBoundary } from 'react-error-boundary'
 import { Toaster } from 'sonner'
 import { GlobalDashboard } from './components/dashboard/GlobalDashboard'
 import { ExportButtons } from './components/ExportButtons'
-import { EosView } from './components/eos/EosView'
 import { FallbackError } from './components/FallbackError'
-import { HostsView } from './components/hosts/HostsView'
-import { InventoryView } from './components/inventory/InventoryView'
 import { LanguageToggle } from './components/LanguageToggle'
-import { MonsterVmView } from './components/monstervm/MonsterVmView'
-import { NetworkView } from './components/network/NetworkView'
-import { PlanningView } from './components/planning/PlanningView'
-import { RightSizingView } from './components/rightsizing/RightSizingView'
 import { SnapshotListSidebar } from './components/SnapshotListSidebar'
-import { StorageView } from './components/storage/StorageView'
 import { ThemeToggle } from './components/ThemeToggle'
-import { TrendsView } from './components/trends/TrendsView'
 import { UploadZone } from './components/UploadZone'
 import { type AppView, ViewToggle } from './components/ViewToggle'
 import { useSnapshotUpload } from './hooks/useSnapshotUpload'
 import { useTheme } from './hooks/useTheme'
 import { selectHasSnapshots, useSnapshotStore } from './store/snapshotStore'
+
+// Heavy views load on demand; the dashboard stays eager (first paint).
+const EosView = lazy(() => import('./components/eos/EosView').then((m) => ({ default: m.EosView })))
+const HostsView = lazy(() =>
+  import('./components/hosts/HostsView').then((m) => ({ default: m.HostsView })),
+)
+const InventoryView = lazy(() =>
+  import('./components/inventory/InventoryView').then((m) => ({ default: m.InventoryView })),
+)
+const MonsterVmView = lazy(() =>
+  import('./components/monstervm/MonsterVmView').then((m) => ({ default: m.MonsterVmView })),
+)
+const NetworkView = lazy(() =>
+  import('./components/network/NetworkView').then((m) => ({ default: m.NetworkView })),
+)
+const PlanningView = lazy(() =>
+  import('./components/planning/PlanningView').then((m) => ({ default: m.PlanningView })),
+)
+const RightSizingView = lazy(() =>
+  import('./components/rightsizing/RightSizingView').then((m) => ({ default: m.RightSizingView })),
+)
+const StorageView = lazy(() =>
+  import('./components/storage/StorageView').then((m) => ({ default: m.StorageView })),
+)
+const TrendsView = lazy(() =>
+  import('./components/trends/TrendsView').then((m) => ({ default: m.TrendsView })),
+)
 
 function App() {
   const { resolved } = useTheme()
@@ -49,27 +67,29 @@ function App() {
                 <ViewToggle value={activeView} onChange={setActiveView} orientation="vertical" />
               }
             />
-            {activeView === 'inventory' ? (
-              <InventoryView />
-            ) : activeView === 'hosts' ? (
-              <HostsView />
-            ) : activeView === 'planning' ? (
-              <PlanningView />
-            ) : activeView === 'eos' ? (
-              <EosView />
-            ) : activeView === 'trends' ? (
-              <TrendsView />
-            ) : activeView === 'storage' ? (
-              <StorageView />
-            ) : activeView === 'network' ? (
-              <NetworkView />
-            ) : activeView === 'rightsizing' ? (
-              <RightSizingView />
-            ) : activeView === 'monstervm' ? (
-              <MonsterVmView />
-            ) : (
-              <GlobalDashboard />
-            )}
+            <Suspense fallback={null}>
+              {activeView === 'inventory' ? (
+                <InventoryView />
+              ) : activeView === 'hosts' ? (
+                <HostsView />
+              ) : activeView === 'planning' ? (
+                <PlanningView />
+              ) : activeView === 'eos' ? (
+                <EosView />
+              ) : activeView === 'trends' ? (
+                <TrendsView />
+              ) : activeView === 'storage' ? (
+                <StorageView />
+              ) : activeView === 'network' ? (
+                <NetworkView />
+              ) : activeView === 'rightsizing' ? (
+                <RightSizingView />
+              ) : activeView === 'monstervm' ? (
+                <MonsterVmView />
+              ) : (
+                <GlobalDashboard />
+              )}
+            </Suspense>
           </div>
         ) : (
           <main className="flex flex-1 items-center justify-center p-8">

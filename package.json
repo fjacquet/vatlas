@@ -1,7 +1,7 @@
 {
   "name": "vatlas",
   "private": true,
-  "version": "2.1.4",
+  "version": "2.1.8",
   "type": "module",
   "description": "Drop your RVTools export, get a navigable visual atlas of your VMware estate. 100% client-side.",
   "scripts": {
@@ -47,7 +47,7 @@
     "image-size": "^2.0.4"
   },
   "devDependencies": {
-    "@biomejs/biome": "~2.6.3",
+    "@biomejs/biome": "~2.6.9",
     "@tailwindcss/vite": "^4.3.3",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
