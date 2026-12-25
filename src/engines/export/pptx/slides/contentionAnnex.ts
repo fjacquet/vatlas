@@ -3,7 +3,7 @@
  * only calls this when readiness data is present). Header band + KPI cards
  * for the worst CPU-Ready clusters (top 8, factual % — no verdict colour).
  */
-import type PptxGenJS from 'pptxgenjs'
+import type PptxGenJS from 'pptxgenjs-plus'
 import type { ExportStrings } from '../../types'
 import { type ExportLocale, pptxNumber } from '../format'
 import { addHeader, addKpiRow } from './_layout'

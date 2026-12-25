@@ -1,7 +1,7 @@
 /** Phase 11 (F-2) — Network: KPI-only slide (vSwitch / dvSwitch /
  *  portgroup / VM-adjacency counts). No chart (D-08: network has no
  *  natural executive visual). Absent optional sheets ⇒ factual 0. */
-import type PptxGenJS from 'pptxgenjs'
+import type PptxGenJS from 'pptxgenjs-plus'
 import type { EstateView } from '@/types/estate'
 import type { ExportStrings } from '../../types'
 import { type ExportLocale, pptxNumber } from '../format'

@@ -3,7 +3,7 @@
  * (rasterized). The builder only calls this when trends is non-null
  * (D-09 — omitted at <2 snapshots).
  */
-import type PptxGenJS from 'pptxgenjs'
+import type PptxGenJS from 'pptxgenjs-plus'
 import type { TrendSeries } from '@/types/estate'
 import type { ExportStrings } from '../../types'
 import { type ExportLocale, pptxNumber } from '../format'

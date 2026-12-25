@@ -6,7 +6,7 @@
  * table → text renders (the resvg trap only hits rasterized chart images).
  * Brand-free, factual; '' renders the em-dash sentinel, never a blank.
  */
-import type PptxGenJS from 'pptxgenjs'
+import type PptxGenJS from 'pptxgenjs-plus'
 import type { EsxAggregate } from '@/types/estate'
 import type { ExportStrings } from '../../types'
 import { type ExportLocale, pptxNumber, pptxSafeFormat } from '../format'

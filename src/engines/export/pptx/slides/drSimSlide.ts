@@ -3,7 +3,7 @@
  * (real chart). Factual "no scenario" note when drSim is null. No verdict
  * language.
  */
-import type PptxGenJS from 'pptxgenjs'
+import type PptxGenJS from 'pptxgenjs-plus'
 import type { DrSimResult } from '@/types/estate'
 import type { ExportStrings } from '../../types'
 import { type ExportLocale, pptxNumber } from '../format'
