@@ -12,7 +12,7 @@
  * omitted ⇒ chart panels show a factual "—" (still valid; the golden
  * structural test stays wasm-free).
  */
-import PptxGenJS from 'pptxgenjs'
+import PptxGenJS from 'pptxgenjs-plus'
 import type { EstateView, TrendSeries } from '@/types/estate'
 import type { PngBundle } from '../chartBundle'
 import type { ExportStrings } from '../types'
