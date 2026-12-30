@@ -42,7 +42,6 @@
     "zustand": "^5.0.16"
   },
   "overrides": {
-    "size-sensor": "1.0.3",
     "glob": "^14.0.8"
   },
   "devDependencies": {
