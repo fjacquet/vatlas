@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.3.0] - 2027-01-02
+
+### Changed
+
+- Parser tests use made-up server names. The optional real-export smoke test now reads `tests/fixtures/realistic-estate.xlsx`.
+
 ## [2.2.0] - 2026-12-30
 
 ### Changed

@@ -120,7 +120,7 @@ describe('Phase 2 dashboard smoke: drop → buildEstateView → <GlobalDashboard
     // fixtures) still passes on the canary path; this block is best-effort.
     const realFixture = resolve(
       process.cwd(),
-      'tests/fixtures/RVTools_export_all_2026-04-17_16.51.38-MOM-vCenter.xlsx',
+      'tests/fixtures/realistic-estate.xlsx',
     )
     if (!existsSync(realFixture)) {
       // Canary has all-powered-on VMs, so modes may not differ — assert the
@@ -139,7 +139,7 @@ describe('Phase 2 dashboard smoke: drop → buildEstateView → <GlobalDashboard
     }
 
     render(<App />)
-    await dropFile(realFixture, 'RVTools_export_all_2026-04-17_16.51.38-MOM-vCenter.xlsx')
+    await dropFile(realFixture, 'realistic-estate.xlsx')
     await waitFor(() =>
       expect(screen.queryByRole('heading', { level: 2, name: 'Clusters' })).not.toBeNull(),
     )

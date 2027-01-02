@@ -340,19 +340,19 @@ describe('optional-sheet adapters', () => {
         'vMetaData',
         ['RVTools major version', 'RVTools version', 'xlsx creation datetime', 'Server'],
         [
-          ['4', '4.7.1.4', '2026-04-30 14:00:00', 'spvspherevc11.ad.net.fr.ch'],
-          ['4', '4.7.1.4', '2026-04-30 14:00:00', 'spvspherevc13.ad.net.fr.ch'],
-          ['4', '4.7.1.4', '2026-04-30 14:00:00', 'spvspherevc14.ad.net.fr.ch'],
+          ['4', '4.7.1.4', '2026-04-30 14:00:00', 'vcenter11.example.com'],
+          ['4', '4.7.1.4', '2026-04-30 14:00:00', 'vcenter13.example.com'],
+          ['4', '4.7.1.4', '2026-04-30 14:00:00', 'vcenter14.example.com'],
         ],
       ),
     )
     expect(meta.entries).toHaveLength(3)
     expect(meta.entries[0]).toEqual({
-      server: 'spvspherevc11.ad.net.fr.ch',
+      server: 'vcenter11.example.com',
       rvtoolsVersion: '4.7.1.4',
       exportedTimestamp: '2026-04-30 14:00:00',
     })
-    expect(meta.entries[2]?.server).toBe('spvspherevc14.ad.net.fr.ch')
+    expect(meta.entries[2]?.server).toBe('vcenter14.example.com')
     // The columnar version is read verbatim, NOT the legacy '3.11+' marker.
     expect(meta.entries.every((e) => e.rvtoolsVersion === '4.7.1.4')).toBe(true)
   })

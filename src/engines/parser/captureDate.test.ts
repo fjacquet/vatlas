@@ -87,8 +87,8 @@ describe('inferVCenterLabel', () => {
   })
 
   it('falls back to the filename stem with the RVTools_export prefix stripped', () => {
-    expect(inferVCenterLabel([row('')], 'RVTools_export_all_2026-01-07_MOM-vCenter.xlsx')).toBe(
-      '2026-01-07_MOM-vCenter',
+    expect(inferVCenterLabel([row('')], 'RVTools_export_all_2026-01-07_lab-vCenter.xlsx')).toBe(
+      '2026-01-07_lab-vCenter',
     )
   })
 
@@ -116,12 +116,12 @@ describe('inferRvtoolsVersion', () => {
       {
         'RVTools version': '4.7.1.4',
         'xlsx creation datetime': '2026-04-30 14:00:00',
-        Server: 'spvspherevc11.ad.net.fr.ch',
+        Server: 'vcenter11.example.com',
       },
       {
         'RVTools version': '4.7.1.4',
         'xlsx creation datetime': '2026-04-30 14:00:00',
-        Server: 'spvspherevc13.ad.net.fr.ch',
+        Server: 'vcenter13.example.com',
       },
     ])
     expect(inferRvtoolsVersion(sheets)).toBe('4.7.1.4')
