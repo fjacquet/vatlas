@@ -5,12 +5,8 @@ describe('exportFilename — D-05 / T-10-19', () => {
   const date = new Date('2026-05-18T10:00:00Z')
 
   it('single snapshot: vatlas_{sanitized vCenter}_{ISO}.{ext}', () => {
-    expect(exportFilename('vcenter11', 1, date, 'html')).toBe(
-      'vatlas_vcenter11_2026-05-18.html',
-    )
-    expect(exportFilename('vcenter11', 1, date, 'pptx')).toBe(
-      'vatlas_vcenter11_2026-05-18.pptx',
-    )
+    expect(exportFilename('vcenter11', 1, date, 'html')).toBe('vatlas_vcenter11_2026-05-18.html')
+    expect(exportFilename('vcenter11', 1, date, 'pptx')).toBe('vatlas_vcenter11_2026-05-18.pptx')
   })
 
   it('>1 snapshot collapses to "multi"', () => {
