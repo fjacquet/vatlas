@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { cores, mhz, mib, sockets } from '@/engines/units'
 import type { Snapshot, VHostRow, VInfoRow } from '@/types'
-import { mergeSnapshotsToEstate } from './mergeSnapshotsToEstate'
+import { mergeSnapshotsToEstate, supersededIds } from './mergeSnapshotsToEstate'
 
 const vm = (over: Partial<VInfoRow>): VInfoRow => ({
   vmName: 'vm',
@@ -248,5 +248,61 @@ describe('mergeSnapshotsToEstate — empty / degenerate', () => {
     expect(merged.vinfo).toHaveLength(1)
     expect(merged.vcenters).toHaveLength(1)
     expect(merged.vinfo[0]).toBe(a.vinfo[0]) // no collision ⇒ same ref
+  })
+})
+
+describe('mergeSnapshotsToEstate — several exports of one vCenter', () => {
+  const at = (id: string, date: string, hosts: string[], vms: string[], cluster = 'C1') =>
+    snap({
+      id,
+      capturedAt: new Date(date),
+      vhost: hosts.map((hostName) => host({ hostName, cluster })),
+      vinfo: vms.map((vmName) => vm({ vmName, cluster, host: hosts[0], vmBiosUuid: vmName })),
+    })
+
+  it('counts each host once, from the newest export', () => {
+    const merged = mergeSnapshotsToEstate([
+      at('old', '2026-01-01', ['esx-1', 'esx-2'], ['a', 'gone']),
+      at('new', '2026-02-01', ['esx-1', 'esx-2'], ['a', 'added']),
+    ])
+    expect(merged.vhost.map((h) => h.hostName)).toEqual(['esx-1', 'esx-2'])
+    expect(merged.vinfo.map((v) => v.vmName)).toEqual(['a', 'added'])
+  })
+
+  it('keeps a cluster that only an older export holds', () => {
+    const merged = mergeSnapshotsToEstate([
+      at('old', '2026-01-01', ['esx-9'], ['z'], 'C2'),
+      at('new', '2026-02-01', ['esx-1'], ['a']),
+    ])
+    expect(merged.vhost).toHaveLength(2)
+    expect(merged.vinfo).toHaveLength(2)
+  })
+
+  it('does not double datastores', () => {
+    const d = {
+      name: 'ds1',
+      capacityMib: mib(100),
+      freeMib: mib(50),
+      provisionedMib: mib(50),
+      naa: null,
+      type: 'VMFS',
+      hosts: '',
+      clusterName: 'C1',
+    }
+    const merged = mergeSnapshotsToEstate([
+      snap({ id: 'old', vdatastore: [d] }),
+      snap({ id: 'new', capturedAt: new Date('2026-02-01'), vdatastore: [d] }),
+    ])
+    expect(merged.vdatastore).toHaveLength(1)
+  })
+
+  it('supersededIds names only exports fully covered by newer ones', () => {
+    expect(
+      supersededIds([
+        at('old', '2026-01-01', ['esx-1'], ['a']),
+        at('new', '2026-02-01', ['esx-1'], ['a']),
+        at('other', '2025-01-01', ['esx-9'], ['z'], 'C2'),
+      ]),
+    ).toEqual(new Set(['old']))
   })
 })

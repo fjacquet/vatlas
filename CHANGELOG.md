@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.4.0] - 2027-01-02
+
+### Fixed
+
+- A host at 1 % CPU or memory was read as 100 %. Utilization columns are now always read as percentages.
+- DR simulation: the load and VMs of failed hosts restart on the surviving hosts of the cluster before the
+  verdict, instead of vanishing. A stretched cluster that lost a site uses its reservation once.
+- Several exports of one vCenter no longer double hosts, datastores or disks: the newest export holding a
+  cluster wins.
+- With more than 4 files, the latest export of each cluster is never released from memory, so totals cover
+  every loaded vCenter.
+- VMs, hosts and datastores whose name only starts with "Total" or "Summary" are no longer dropped.
+- The HTML report shows vCPU:pCPU with one decimal; exports use the on-screen right-sizing thresholds.
+
 ## [2.3.0] - 2027-01-02
 
 ### Changed

@@ -41,13 +41,13 @@
   },
   "assumptions": {
     "title": "Ce qui est modélisé",
-    "models": "Modélise : la soustraction du CPU et de la RAM physiques des hôtes ou du site en panne ; respecte le mode de comptabilisation actif et les ratios d'allocation choisis.",
+    "models": "Modélise : la perte du CPU et de la RAM physiques des hôtes en panne ; leur charge et leurs VM redémarrent sur les hôtes survivants du même cluster (en perte de site, seulement pour les clusters étendus) ; respecte le mode de comptage actif et les ratios d’allocation choisis.",
     "doesNotModel": "Ne modélise pas : le contrôle d'admission HA, les règles d'anti-affinité, la priorité de redémarrage des VM, le split-brain de cluster étendu."
   },
   "caveats": {
     "label": "Réserves",
     "reservationHigh": "La réservation étendue d'un cluster survivant dépasse 80% de sa RAM physique.",
-    "siteRawSubtraction": "La perte de site soustrait tous les hôtes du site en panne, y compris les hôtes des clusters déclarés étendus. Le delta avant/après comptabilise cette capacité étendue comme retirée ; le basculement sur le site survivant n'est pas modélisé."
+    "siteRawSubtraction": "La perte d’un site retire tous ses hôtes. Les clusters étendus redémarrent sur le site survivant, en utilisant leur réservation ; la charge non étendue de ce site est perdue."
   },
   "empty": {
     "noSelection": "Sélectionnez des hôtes (Perte de serveur) ou un site (Perte de site) pour simuler.",

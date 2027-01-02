@@ -268,7 +268,8 @@ const parseUsageCell = (v: unknown): number | null => {
 }
 
 /** RVTools internal summary rows (`Total`, `Summary`, blank primary id). */
-const isInternalRow = (vmName: string): boolean => vmName === '' || /^total|^summary/i.test(vmName)
+const isInternalRow = (vmName: string): boolean =>
+  vmName === '' || /^(total|summary)$/i.test(vmName)
 
 export const adaptRvtoolsVInfo = (sheet: ParsedSheet): VInfoRow[] => {
   const cols = mapColumns(sheet.headers, VINFO_COLS)

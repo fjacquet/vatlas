@@ -1,9 +1,13 @@
 import { aggregateClusters } from '@/engines/aggregation/aggregateClusters'
+import { physicalGhz } from '@/engines/aggregation/ghz'
 import { aggregateGlobals } from '@/engines/aggregation/globals'
 import type { MergedEstate } from '@/engines/snapshotMerge'
 import { cores, ghz, mib } from '@/engines/units'
 import type { AccountingMode, DrMode, DrScenario, DrSimResult } from '@/types/estate'
+import type { VHostRow } from '@/types/vhost'
 import { survivorPhysicalVerdict } from './allocate'
+
+type HostValue = (h: VHostRow) => number
 
 interface RunOpts {
   mode: AccountingMode
@@ -24,8 +28,10 @@ const dominantMode = (s: DrScenario): DrMode => (s.failedSites.size > 0 ? 'site'
  * Phase-6 re-derivation (D-07/D-08/D-09/D-10 — supersedes the
  * UAT-rejected cluster/vCenter loss model):
  *
- * - Server loss (`failedHosts`) removes those host rows + every VM on
- *   them, then re-runs the KEPT aggregate()/aggregateGlobals spine.
+ * - Server loss (`failedHosts`) removes those host rows; their consumed
+ *   CPU/RAM and VMs move to the surviving hosts of the same cluster, then the
+ *   KEPT aggregate()/aggregateGlobals spine re-runs. VMs with no surviving
+ *   host are lost.
  * - Site loss (`failedSites`) holds `faultDomain` values (the site
  *   identity declared via stretched clusters — same `h.faultDomain`
  *   field `aggregateClusters.reservationFor` uses); the engine removes
@@ -67,20 +73,66 @@ export const runScenario = (
   const hostFailed = (hostName: string): boolean =>
     scenario.failedHosts.has(hostName) || siteLostHosts.has(hostName)
 
-  const survivorVinfo = merged.vinfo.filter((v) => !hostFailed(v.host))
-  const survivorVhost = merged.vhost.filter((h) => !hostFailed(h.hostName))
+  const survivors = merged.vhost.filter((h) => !hostFailed(h.hostName))
+  const survivingClusters = new Set(survivors.map((h) => h.cluster).filter((c) => c !== ''))
+  // A failed host's workload restarts on the survivors of its cluster. Lost
+  // instead: a cluster with no survivor, and a site loss on a cluster that is
+  // not declared stretched ("lost — no DR target").
+  const restarts = (h: (typeof merged.vhost)[number]): boolean =>
+    survivingClusters.has(h.cluster) &&
+    (!siteLostHosts.has(h.hostName) || opts.stretchedClusters.has(h.cluster))
+  const restarting = merged.vhost.filter((h) => hostFailed(h.hostName) && restarts(h))
+  const restartingHosts = new Set(restarting.map((h) => h.hostName))
 
-  const aggregate = (vinfo: typeof merged.vinfo, vhost: typeof merged.vhost) =>
+  const total = (hosts: typeof merged.vhost, cluster: string, pick: HostValue): number =>
+    hosts.reduce((acc, h) => (h.cluster === cluster ? acc + pick(h) : acc), 0)
+  // Each survivor takes the same share of its own capacity.
+  const added = (cluster: string, capacity: HostValue, ratio: HostValue): number => {
+    const remaining = total(survivors, cluster, capacity)
+    if (remaining <= 0) return 0
+    return total(restarting, cluster, (h) => capacity(h) * ratio(h)) / remaining
+  }
+  const ghzOfHost: HostValue = (h) => physicalGhz(h.speedMhz, h.cores) as number
+  const survivorVhost = survivors.map((h) => ({
+    ...h,
+    cpuRatio: h.cpuRatio + added(h.cluster, ghzOfHost, (x) => x.cpuRatio),
+    ramRatio:
+      h.ramRatio +
+      added(
+        h.cluster,
+        (x) => x.memoryMib as number,
+        (x) => x.ramRatio,
+      ),
+  }))
+  const survivorVinfo = merged.vinfo.filter(
+    (v) => !hostFailed(v.host) || restartingHosts.has(v.host),
+  )
+
+  // A stretched cluster that lost a site is using its DR reservation: do not
+  // subtract it a second time from the surviving site.
+  const usedReservation = new Set(
+    merged.vhost.filter((h) => siteLostHosts.has(h.hostName)).map((h) => h.cluster),
+  )
+
+  const aggregate = (
+    vinfo: typeof merged.vinfo,
+    vhost: typeof merged.vhost,
+    stretchedClusters: ReadonlySet<string> = opts.stretchedClusters,
+  ) =>
     aggregateClusters({
       vinfo,
       vhost,
       mode: opts.mode,
-      stretchedClusters: opts.stretchedClusters,
+      stretchedClusters,
       allocRatios: opts.allocRatios,
     })
 
   const beforeClusters = aggregate(merged.vinfo, merged.vhost)
-  const afterClusters = aggregate(survivorVinfo, survivorVhost)
+  const afterClusters = aggregate(
+    survivorVinfo,
+    survivorVhost,
+    new Set([...opts.stretchedClusters].filter((c) => !usedReservation.has(c))),
+  )
   const before = aggregateGlobals(beforeClusters)
   const after = aggregateGlobals(afterClusters)
 
@@ -116,13 +168,8 @@ export const runScenario = (
   )
   if (reservationHigh) caveats.push('caveats.reservationHigh')
 
-  // WR-04: D-08 Site loss is RAW physical subtraction of every host in the
-  // failed fault-domain — including hosts of declared-stretched clusters.
-  // The before−after delta books those stretched hosts as removed (no
-  // surviving-site failover is modeled). The panel's "lost — no DR target"
-  // line only counts NON-stretched hosts, which would otherwise imply the
-  // stretched portion is protected; emit an explicit factual caveat so the
-  // displayed narrative matches what the engine actually computes.
+  // WR-04: the before−after capacity delta counts the failed site's hosts of
+  // declared-stretched clusters as removed too; say so.
   if (scenario.failedSites.size > 0) {
     const stretchedSiteHostRemoved = merged.vhost.some(
       (h) => siteLostHosts.has(h.hostName) && opts.stretchedClusters.has(h.cluster),

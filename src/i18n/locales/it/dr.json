@@ -41,13 +41,13 @@
   },
   "assumptions": {
     "title": "Cosa viene modellato",
-    "models": "Modella: la sottrazione di CPU e RAM fisiche degli host o del sito guasto; rispetta la modalità di conteggio attiva e i rapporti di allocazione scelti.",
+    "models": "Modella: la perdita di CPU e RAM fisiche degli host guasti; il loro carico e le VM ripartono sugli host superstiti dello stesso cluster (in caso di perdita di sito solo per i cluster estesi); rispetta la modalità di conteggio attiva e i rapporti di allocazione scelti.",
     "doesNotModel": "Non modella: HA admission control, regole di anti-affinità, priorità di riavvio delle VM, split-brain del cluster stretched."
   },
   "caveats": {
     "label": "Avvertenze",
     "reservationHigh": "La prenotazione stretched di un cluster superstite supera l'80% della sua RAM fisica.",
-    "siteRawSubtraction": "La perdita di sito sottrae ogni host del sito guasto, compresi gli host dei cluster dichiarati stretched. Il delta prima/dopo conteggia quella capacità stretched come rimossa; il failover sul sito superstite non è modellato."
+    "siteRawSubtraction": "La perdita di un sito rimuove tutti i suoi host. I cluster estesi ripartono sul sito superstite usando la loro riserva; il carico non esteso di quel sito è perso."
   },
   "empty": {
     "noSelection": "Seleziona host (Perdita di server) o un sito (Perdita di sito) per simulare.",

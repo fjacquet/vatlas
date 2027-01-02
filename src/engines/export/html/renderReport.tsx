@@ -23,7 +23,7 @@
  */
 import { renderToStaticMarkup } from 'react-dom/server'
 import type { EstateView, TrendSeries } from '@/types/estate'
-import { fmtInt, fmtPercentWhole } from '@/utils/format'
+import { fmtDecimal, fmtInt, fmtPercentWhole } from '@/utils/format'
 import type { ExportStrings } from '../types'
 
 /** Per-cluster inline depth (RESEARCH Open Q3 / Pitfall 5 size lever):
@@ -127,7 +127,7 @@ function Report({ view, trends, strings, locale }: RenderReportInput): React.Rea
       <Section id="headlines" title={strings['headlines.title'] ?? 'Executive headlines'}>
         <Metric
           label={strings['headlines.vcpuPerPcpu'] ?? 'vCPU : pCPU'}
-          value={fmtInt(Number(g.vcpuPerPcpu), loc)}
+          value={fmtDecimal(Number(g.vcpuPerPcpu), loc)}
         />
         <Metric
           label={strings['headlines.cpuPct'] ?? 'Mean CPU %'}
@@ -157,7 +157,7 @@ function Report({ view, trends, strings, locale }: RenderReportInput): React.Rea
             />
             <Metric
               label={strings['cluster.vcpuPerPcpu'] ?? 'vCPU : pCPU'}
-              value={fmtInt(Number(c.vcpuPerPcpu), loc)}
+              value={fmtDecimal(Number(c.vcpuPerPcpu), loc)}
             />
             <Metric
               label={strings['cluster.datastores'] ?? 'Datastores'}
@@ -296,11 +296,11 @@ function Report({ view, trends, strings, locale }: RenderReportInput): React.Rea
           <>
             <Metric
               label={strings['planned.vcpuMeasured'] ?? 'vCPU:pCPU measured'}
-              value={fmtInt(Number(g.vcpuPerPcpu), loc)}
+              value={fmtDecimal(Number(g.vcpuPerPcpu), loc)}
             />
             <Metric
               label={strings['planned.vcpuPlanned'] ?? 'vCPU:pCPU planned'}
-              value={fmtInt(Number(planned.globals.vcpuPerPcpu), loc)}
+              value={fmtDecimal(Number(planned.globals.vcpuPerPcpu), loc)}
             />
             <Metric
               label={strings['planned.vmMeasured'] ?? 'VMs measured'}
@@ -323,9 +323,9 @@ function Report({ view, trends, strings, locale }: RenderReportInput): React.Rea
                   <tr key={`pln-${slug(r.cluster)}`}>
                     <td>{r.cluster}</td>
                     <td className="num">
-                      {r.measured === null ? NA : fmtInt(Number(r.measured), loc)}
+                      {r.measured === null ? NA : fmtDecimal(Number(r.measured), loc)}
                     </td>
-                    <td className="num">{fmtInt(Number(r.planned), loc)}</td>
+                    <td className="num">{fmtDecimal(Number(r.planned), loc)}</td>
                   </tr>
                 ))}
               </tbody>

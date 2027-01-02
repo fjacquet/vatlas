@@ -743,3 +743,17 @@ describe('P9 D-09: vInfo.path round-trip', () => {
     expect(rows[0]?.path).toBe('')
   })
 })
+
+describe('summary-row filter', () => {
+  it('keeps VMs whose name merely starts with Total or Summary', () => {
+    const rows = adaptRvtoolsVInfo({
+      name: 'vInfo',
+      headers: ['VM', 'CPUs'],
+      rows: ['TotalEnergies-app1', 'summary-db', 'Total', 'Summary'].map((VM) => ({
+        VM,
+        CPUs: 2,
+      })),
+    } as Parameters<typeof adaptRvtoolsVInfo>[0])
+    expect(rows.map((r) => r.vmName)).toEqual(['TotalEnergies-app1', 'summary-db'])
+  })
+})

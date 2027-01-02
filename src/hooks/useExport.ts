@@ -93,6 +93,8 @@ export function useExport(): { run: (kind: ExportKind) => Promise<void>; busy: b
           scenario: selectScenario(st),
           plannedRatios: { cpuRatio: planned.cpu, ramRatio: planned.ram },
           thresholds: selectThresholds(st),
+          sizingThresholds: st.sizingThresholds,
+          monsterThresholds: st.monsterThresholds,
         },
         strings,
         locale,

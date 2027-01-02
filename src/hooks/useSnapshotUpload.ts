@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { parseInWorker } from '@/engines/parser'
 import { filenameIsoDate } from '@/engines/parser/captureDate'
+import { supersededIds } from '@/engines/snapshotMerge'
 import { aggregateTrendGroup } from '@/engines/trends'
 import { useSnapshotStore } from '@/store/snapshotStore'
 
@@ -102,7 +103,7 @@ export function useSnapshotUpload(): UseSnapshotUploadResult {
 
 /**
  * DD-C: when > HYDRATED_BUDGET snapshots are loaded, release the oldest-by-
- * `capturedAt` snapshot that is neither the active/latest nor within the
+ * `capturedAt` superseded snapshot that is neither the active/latest nor within the
  * newest HYDRATED_BUDGET. Its aggregate is computed from its still-present
  * rows BEFORE `releaseRawRows` empties them (Pitfall 4 ordering).
  */
@@ -115,10 +116,12 @@ function maybeReleaseOldest(): void {
     .filter((s) => s.rawReleased !== true)
     .sort((a, b) => b.capturedAt.getTime() - a.capturedAt.getTime())
 
-  // Keep the newest HYDRATED_BUDGET hydrated; never release the active.
+  // Keep the newest HYDRATED_BUDGET hydrated; never release the active, nor
+  // the latest export of any cluster: its rows are part of the estate totals.
+  const superseded = supersededIds(liveByRecency)
   const releaseCandidates = liveByRecency
     .slice(HYDRATED_BUDGET)
-    .filter((s) => s.id !== state.activeSnapshotId)
+    .filter((s) => s.id !== state.activeSnapshotId && superseded.has(s.id))
   const victim = releaseCandidates.at(-1) // the oldest eligible
   if (!victim) return
 
