@@ -118,10 +118,7 @@ describe('Phase 2 dashboard smoke: drop → buildEstateView → <GlobalDashboard
     // Use the realistic ~50/50 powered-on fixture so Configured ≠ Active.
     // tests/fixtures/*.xlsx are gitignored (01-04) — guard so CI (no real
     // fixtures) still passes on the canary path; this block is best-effort.
-    const realFixture = resolve(
-      process.cwd(),
-      'tests/fixtures/RVTools_export_all_2026-04-17_16.51.38-MOM-vCenter.xlsx',
-    )
+    const realFixture = resolve(process.cwd(), 'tests/fixtures/realistic-estate.xlsx')
     if (!existsSync(realFixture)) {
       // Canary has all-powered-on VMs, so modes may not differ — assert the
       // toggle at least re-renders without throwing (structural fallback).
@@ -139,7 +136,7 @@ describe('Phase 2 dashboard smoke: drop → buildEstateView → <GlobalDashboard
     }
 
     render(<App />)
-    await dropFile(realFixture, 'RVTools_export_all_2026-04-17_16.51.38-MOM-vCenter.xlsx')
+    await dropFile(realFixture, 'realistic-estate.xlsx')
     await waitFor(() =>
       expect(screen.queryByRole('heading', { level: 2, name: 'Clusters' })).not.toBeNull(),
     )

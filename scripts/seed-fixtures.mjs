@@ -16,10 +16,6 @@ const SOURCES = [
   join(homedir(), 'Library/CloudStorage/OneDrive-Home/RVTools_export_all_2026-01-07_10.23.35.xlsx'),
   join(
     homedir(),
-    'Library/CloudStorage/OneDrive-Home/JTI/RVTools_export_all_2026-04-17_16.51.38-MOM-vCenter.xlsx',
-  ),
-  join(
-    homedir(),
     'Library/CloudStorage/OneDrive-Home/live-optics/RVTools_export_all_2026-01-14_17.23.32.xlsx',
   ),
   '/Users/fjacquet/Projects/vsizer/public/samples/rvtools-sample.xlsx',
