@@ -20,8 +20,8 @@ describe('columnMap coercion branches', () => {
     expect(readString(42)).toBe('42')
   })
 
-  it('toRatio passes ratios through and divides percentages', () => {
-    expect(toRatio(0.42)).toBe(0.42)
+  it('toRatio always reads percentages', () => {
+    expect(toRatio(1)).toBe(0.01)
     expect(toRatio(42)).toBe(0.42)
   })
 })

@@ -230,3 +230,41 @@ describe('runScenario — DR what-if (DRX-02..05, two-mode physical-impact)', ()
     expect(r?.after.physicalCores as number).toBe(12) // one surviving host
   })
 })
+
+describe('runScenario — the load of failed hosts moves to the survivors', () => {
+  const names = ['esx-1', 'esx-2', 'esx-3', 'esx-4']
+  const four = estate(
+    names.map((n) => vm({ vmName: n, host: n })),
+    names.map((n) => host({ hostName: n, cpuRatio: 0.7, ramRatio: 0.7 })),
+  )
+
+  it('4 hosts at 70 %, 2 lost → 140 % of what is left: overflows, no VM lost', () => {
+    const r = runScenario(four, SCN({ failedHosts: new Set(['esx-1', 'esx-2']) }), OPTS)
+    expect(r?.perSurvivor).toEqual([{ cluster: 'C1', verdict: 'overflows' }])
+    expect(r?.after.vmCount).toBe(4)
+    expect(r?.after.consumedGhz as number).toBeCloseTo(r?.before.consumedGhz as number)
+    expect(r?.after.consumedRamMib as number).toBeCloseTo(r?.before.consumedRamMib as number)
+  })
+
+  it('a cluster with no surviving host loses its VMs', () => {
+    const r = runScenario(four, SCN({ failedHosts: new Set(names) }), OPTS)
+    expect(r?.after.vmCount).toBe(0)
+  })
+
+  it('a stretched cluster losing a site uses its reservation once', () => {
+    const m = estate(
+      [vm({ host: 'a' }), vm({ vmName: 'b', host: 'b' })],
+      [
+        host({ hostName: 'a', faultDomain: 'A', cpuRatio: 0.3, ramRatio: 0.3 }),
+        host({ hostName: 'b', faultDomain: 'B', cpuRatio: 0.3, ramRatio: 0.3 }),
+      ],
+    )
+    const r = runScenario(m, SCN({ failedSites: new Set(['A']) }), {
+      ...OPTS,
+      stretchedClusters: new Set(['C1']),
+    })
+    // 60 % of the surviving host.
+    expect(r?.perSurvivor).toEqual([{ cluster: 'C1', verdict: 'absorbs' }])
+    expect(r?.after.vmCount).toBe(2)
+  })
+})

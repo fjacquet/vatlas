@@ -41,13 +41,13 @@
   },
   "assumptions": {
     "title": "Was hier modelliert wird",
-    "models": "Modelliert: Subtraktion der physischen CPU und RAM für die ausgefallenen Hosts oder den Standort; berücksichtigt den aktiven Berechnungsmodus und die gewählten Zuweisungsverhältnisse.",
+    "models": "Modelliert: den Verlust der physischen CPU und des RAM der ausgefallenen Hosts; deren Last und VMs starten auf den verbleibenden Hosts desselben Clusters neu (bei Standortverlust nur für gestreckte Cluster); berücksichtigt den aktiven Zählmodus und die gewählten Zuteilungsverhältnisse.",
     "doesNotModel": "Modelliert nicht: HA-Admission-Control, Anti-Affinitätsregeln, VM-Neustartpriorität, Stretched-Cluster-Split-Brain."
   },
   "caveats": {
     "label": "Vorbehalte",
     "reservationHigh": "Die Stretched-Reservierung eines überlebenden Clusters übersteigt 80 % seiner physischen RAM.",
-    "siteRawSubtraction": "Der Standortausfall subtrahiert jeden Host am ausgefallenen Standort, einschließlich der Hosts von als Stretched deklarierten Clustern. Das Vorher/Nachher-Delta zählt diese Stretched-Kapazität als entfernt; ein Failover auf den überlebenden Standort wird nicht modelliert."
+    "siteRawSubtraction": "Ein Standortverlust entfernt alle Hosts des Standorts. Gestreckte Cluster starten auf dem verbleibenden Standort neu und nutzen dabei ihre Reservierung; nicht gestreckte Last an diesem Standort geht verloren."
   },
   "empty": {
     "noSelection": "Wählen Sie Hosts (Serverausfall) oder einen Standort (Standortausfall) zum Simulieren.",

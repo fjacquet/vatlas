@@ -41,13 +41,13 @@
   },
   "assumptions": {
     "title": "What this models",
-    "models": "Models: physical CPU and RAM subtraction for the failed hosts or site; respects the active accounting mode and the chosen allocation ratios.",
+    "models": "Models: loss of the failed hosts' physical CPU and RAM; their load and VMs restart on the surviving hosts of the same cluster (a site loss only for stretched clusters); respects the active accounting mode and the chosen allocation ratios.",
     "doesNotModel": "Does not model: HA admission control, anti-affinity rules, VM restart priority, stretched-cluster split-brain."
   },
   "caveats": {
     "label": "Caveats",
     "reservationHigh": "A surviving cluster's stretched reservation exceeds 80% of its physical RAM.",
-    "siteRawSubtraction": "Site loss subtracts every host at the failed site, including hosts of declared-stretched clusters. The before/after delta counts that stretched capacity as removed; surviving-site failover is not modeled."
+    "siteRawSubtraction": "Site loss removes every host at the failed site. Stretched clusters restart on the surviving site, using their reservation; non-stretched workload at that site is lost."
   },
   "empty": {
     "noSelection": "Select hosts (Server loss) or a site (Site loss) to simulate.",
